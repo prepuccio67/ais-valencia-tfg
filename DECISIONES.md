@@ -478,3 +478,13 @@ fuentes de la Fase 0 se consultaron el 28/10/2026.
   `ESCALA_ANTERIOR` y «ETA de atraque». En el servidor se guardaron copias de `subzones.geojson` y
   `parametros_7c.json` (`*.antes-escalas-v3-2026-11-15`). Los resultados del servidor coinciden con
   los del ensayo.
+
+## D-23 · 08/12/2026 · Visor: buques visibles hasta 60 min después de su última posición
+- **Decisión:** el mapa del visor muestra cada buque hasta 60 min después de su última posición
+  (antes, 20 min), lo atenúa a partir de 30 min (antes, 15 min) y pone «hace X min» en la etiqueta
+  a partir de 5 min.
+- **Motivo:** dentro del puerto a los buques atracados se les recibe de media cada ≈ 18 min (desde el
+  04/11/2026; el 46 % de las veces, más de 20 min), así que desaparecían y volvían a aparecer en el
+  mapa. Solo cambia la vista: la captura, las escalas y las esperas no cambian.
+- **Desplegado el 08/12/2026** (solo `viewer/app.js`, sin reiniciar el servicio; copia en el servidor:
+  `app.js.antes-ventana60-2026-12-08`). 151 tests en verde.

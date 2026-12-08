@@ -1,6 +1,6 @@
 # Hoja de ruta
 
-Última actualización: 11/11/2026
+Última actualización: 08/12/2026
 
 ## ✅ Hecho
 - **Versión 0 (GitHub Actions):**
@@ -41,6 +41,8 @@
     fuentes;
   - rutas de 24 h, 3 días o 7 días con reproducción;
   - desplegado en el servidor y probado por el túnel SSH con datos reales.
+  - 08/12/2026 (D-23): cada buque sigue en el mapa hasta 60 min después de su última
+    posición, atenuado desde 30 min y con «hace X min» en la etiqueta.
   - Pendiente de la hoja de ruta del tutor: «permanencias» y «fundido
     temporal» (estelas). Se harán junto con la Fase 7, cuando existan las
     subzonas.
@@ -109,6 +111,9 @@
 - **Revisiones pendientes:**
   - ~~gasto de Oracle 0 € y retención de 93 € liberada~~: comprobado por Marcos el 08/11/2026;
   - el enlace de las copias caduca el 31/12/2027: renovarlo si el proyecto sigue;
+  - **OpenSeaFeed caído desde el 03/12/2026 a las 08:57 UTC** (su servidor de datos no responde;
+    la web sí). La captura sigue solo con aisstream y se reconecta sola. Si sigue caído el 22/12,
+    anotarlo en LIMITACIONES.md y buscar otra fuente gratuita;
   - ~~comprobar que la copia diaria incluye la zona `APROXIMACION`~~: comprobado el
     11/11/2026 (copias del 08, 09 y 10/11 hechas y subidas, 0 errores; unas 21.000
     posiciones al día, ≈0,55 GB/año, dentro de lo estimado);

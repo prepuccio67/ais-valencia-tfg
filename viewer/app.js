@@ -101,6 +101,12 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
 map.attributionControl.addAttribution(
   'Datos AIS: <a href="https://openseafeed.com">OpenSeaFeed</a> (CC BY 4.0) · <a href="https://aisstream.io">aisstream.io</a>');
 
+// Un buque sigue en el mapa hasta 60 min después de su última posición (los atracados se oyen
+// de media cada ≈ 18 min dentro del puerto) y se atenúa a partir de 30 min.
+const WINDOW_S = 3600;
+const FADE_S = 1800;
+const ageText = (s) => (s >= 300 ? ` · hace ${Math.round(s / 60)} min` : '');
+
 function shipIcon(v, selected) {
   const size = isCargo(v) ? 24 : 15;
   const rot = v.heading != null ? v.heading : v.cog;
@@ -111,7 +117,7 @@ function shipIcon(v, selected) {
     ? `<circle cx="12" cy="12" r="6" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`
     : `<path d="M12 2 L19 21 L12 17 L5 21 Z" transform="rotate(${rot} 12 12)" fill="${fill}"
          stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`;
-  const opacity = v.age_s > 900 ? 0.45 : 1;           // posición de hace más de 15 min: atenuada
+  const opacity = v.age_s > FADE_S ? 0.45 : 1;        // posición de hace más de 30 min: atenuada
   return L.divIcon({ className: 'ship-icon', iconSize: [size, size], iconAnchor: [size / 2, size / 2],
     html: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" style="opacity:${opacity}">${shape}</svg>` });
 }
@@ -139,7 +145,7 @@ function render() {
       mk.setLatLng([v.lat, v.lon]);
       mk.setIcon(icon);
     }
-    mk.setTooltipContent(`${esc(v.name || 'MMSI ' + v.mmsi)} · ${fmtKn(v.sog)}`);
+    mk.setTooltipContent(`${esc(v.name || 'MMSI ' + v.mmsi)} · ${fmtKn(v.sog)}${ageText(v.age_s)}`);
   }
   renderList(vs);
   const cargo = S.vessels.filter(isCargo).length;
@@ -163,7 +169,7 @@ async function loadSnapshot() {
   const seq = ++S.loadSeq;
   const at = S.live ? now() : S.at;
   try {
-    const data = await api('/api/vessels', { zone: S.zone, at, window: 1200 });
+    const data = await api('/api/vessels', { zone: S.zone, at, window: WINDOW_S });
     if (seq !== S.loadSeq) return;               // llegó tarde: ya se pidió otro instante
     S.vessels = data.vessels;
     render();

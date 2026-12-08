@@ -188,3 +188,10 @@ tribunal. Cada una indica cómo se mide o se mitiga.
   Zona II hasta el embarque del práctico, en medias de un semestre; el AIS mide el tiempo dentro de
   los rectángulos de fondeo, en escalas OK de pocos días. La espera a la deriva fuera de la Zona II
   solo entra en la «espera total» del AIS.
+
+## Recepción dentro del puerto
+- **A los buques atracados se les recibe poco.** Con las fuentes gratuitas, entre dos posiciones de
+  un buque parado dentro del puerto pasan de mediana ≈ 18 min (el 46 % de las veces, más de 20 min, y
+  a veces más de 1 h). Las grúas y las pilas de contenedores tapan la señal a las pocas antenas de
+  voluntarios. No afecta a las escalas (aguantan huecos de hasta 2 h), pero sí a la vista del mapa
+  (D-23).

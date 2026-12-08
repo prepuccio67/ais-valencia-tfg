@@ -84,7 +84,8 @@ abierta) y el navegador en `http://127.0.0.1:5081/`. Qué se puede hacer:
 
 - **Mapa** (OpenStreetMap) con cada buque como un triángulo orientado según su
   proa o rumbo, de color según la velocidad. Los de carga de 100 m o más se ven
-  más grandes; las posiciones de hace más de 15 min, atenuadas.
+  más grandes. Cada buque sigue en el mapa hasta 60 min después de su última
+  posición; a partir de 30 min se ve atenuado y la etiqueta dice «hace X min».
 - **Lista lateral** con buscador por nombre o MMSI y filtro «solo carga ≥ 100 m».
 - **Ficha del buque** al pulsarlo: IMO, tipo, eslora, destino, calado, ETA,
   estado AIS…
