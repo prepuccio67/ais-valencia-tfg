@@ -112,7 +112,7 @@
   - ~~gasto de Oracle 0 € y retención de 93 € liberada~~: comprobado por Marcos el 08/11/2026;
   - el enlace de las copias caduca el 31/12/2027: renovarlo si el proyecto sigue;
   - **OpenSeaFeed caído desde el 03/12/2026** y **aisstream cierra el 31/12/2026**: nueva fuente
-    Open Waters AIS (D-24), programada el 13/12/2026 (164 tests), **pendiente de desplegar**.
+    Open Waters AIS (D-24), programada (164 tests) y **desplegada el 13/12/2026 a las 15:21 UTC**.
     Después del despliegue: comparar las dos fuentes con el solape de diciembre y revisar el
     01/01/2027 que la captura sigue solo con Open Waters;
   - ~~comprobar que la copia diaria incluye la zona `APROXIMACION`~~: comprobado el

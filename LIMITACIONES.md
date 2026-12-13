@@ -50,7 +50,11 @@ tribunal. Cada una indica cómo se mide o se mitiga.
 - **Licencias de Open Waters.** Datos de voluntarios: ODbL 1.0 («Contains information from the
   Open Waters AIS volunteer database»); AISHub: «Data: AISHub contributors», que no permite
   redistribuir las posiciones en bruto. El nivel gratuito es para uso no comercial (un TFG lo es).
-  En la memoria se publican cifras agregadas, no los datos en bruto.
+  En la memoria se publican cifras agregadas, no los datos en bruto. **Frase de fuentes** para la
+  memoria, las figuras con mapas y los informes:
+  «Datos AIS: aisstream.io; Open Waters AIS (contiene información de la base de datos de voluntarios
+  de Open Waters AIS, disponible bajo licencia ODbL 1.0); AISHub contributors (www.aishub.net);
+  OpenSeaFeed (CC BY 4.0).»
 - **Las dos fuentes no ven lo mismo.** En la prueba de 30 min del 28/10/2026:
   - aisstream: 1.093 mensajes con hora válida, unos 31 buques por minuto y un
     retraso medio de unos 6,5 s;

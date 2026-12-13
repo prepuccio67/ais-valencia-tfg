@@ -509,4 +509,11 @@ fuentes de la Fase 0 se consultaron el 28/10/2026.
   contar los de aisstream (AISHub y voluntarios), frente a ≈ 1.600/h que llegan ahora de
   aisstream directo; prueba de 2 min con el código nuevo: 601 mensajes útiles, retraso de las
   posiciones de mediana 0 s y p90 111 s (AISHub va ≈ 1 min por detrás).
-- 164 tests en verde. **Pendiente de desplegar** (con el «sí» de Marcos).
+- 164 tests en verde (también en el servidor). **Desplegado el 13/12/2026 a las 15:21:44 UTC**
+  (corte de 1 s por el reinicio; copias en el servidor: `antes-openwaters-2026-12-13.tgz` y
+  `zone.json.antes-openwaters-2026-12-13`). Vigilado 30 min: en VALENCIA, Open Waters 1.086
+  mensajes (≈ 2.250/h, 29,5 buques/min) frente a aisstream 813 (≈ 1.680/h, 24,8 buques/min); en
+  APROXIMACION, 8.295 frente a 4.299. Una desconexión de Open Waters de 11 s (código 1006), con
+  reconexión automática; los huecos de zona antiguos se conservan.
+- **Citar siempre las fuentes** en la memoria, figuras e informes (petición de Marcos), con la
+  frase de LIMITACIONES.md («Licencias de Open Waters»). Solo cifras agregadas y figuras.
