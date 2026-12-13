@@ -143,7 +143,7 @@ def _intersect(xs, ys):
 def gaps(zone, t_from, t_to, status=None, now=None):
     now = now or int(time.time())
     segments, _ = segments_for(zone, t_from, t_to)
-    rows = []
+    rows, first_data = [], {}
     for path in segments:
         conn = connect(path, readonly=True)
         try:
@@ -152,6 +152,10 @@ def gaps(zone, t_from, t_to, status=None, now=None):
                 "FROM gap g LEFT JOIN source s USING (source_id) "
                 "WHERE g.start_ts < ? AND COALESCE(g.end_ts, ?) > ? ORDER BY g.start_ts",
                 (t_to, now, t_from)).fetchall()
+            for name, first in conn.execute(
+                    "SELECT s.name, MIN(m.minute) FROM coverage_minute m JOIN source s USING (source_id) "
+                    "GROUP BY s.name"):
+                first_data[name] = min(first, first_data.get(name, first))
         finally:
             conn.close()
     # el filtro de estado solo afecta a la lista mostrada; los huecos de zona usan todos
@@ -161,10 +165,16 @@ def gaps(zone, t_from, t_to, status=None, now=None):
                     "minutes": round(((r[3] or now) - r[2]) / 60, 1),
                     "reason": r[4], "status": r[5], "notes": r[6]} for r in shown]
     # Hueco de zona = hueco "de toda la zona" o periodo en que TODAS las fuentes tenían hueco.
+    # Una fuente añadida a la zona más tarde (p. ej. openwaters, 12/2026) no cubría nada antes de su
+    # primer dato: ese periodo cuenta como hueco suyo, para que los huecos de zona antiguos no
+    # desaparezcan. Una fuente sin ningún dato todavía no se tiene en cuenta (si ninguna lo tiene,
+    # se usan solo los huecos registrados).
+    with_data = [s for s in zone.sources if s in first_data]
     whole = [[r[2], r[3] or now] for r in rows if r[1] is None]
     per_source = None
-    for src in zone.sources:
-        iv = _merge([[r[2], r[3] or now] for r in rows if r[1] == src])
+    for src in (with_data or zone.sources):
+        before = [[t_from, min(first_data[src], t_to)]] if src in first_data and first_data[src] > t_from else []
+        iv = _merge(before + [[r[2], r[3] or now] for r in rows if r[1] == src])
         per_source = iv if per_source is None else _intersect(per_source, iv)
     zone_gaps = _merge(whole + (per_source or []))
     return {"zone": zone.zone_id, "from": iso(t_from), "to": iso(t_to),

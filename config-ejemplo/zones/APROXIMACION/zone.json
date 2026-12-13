@@ -6,7 +6,7 @@
   "active": true,
   "geometry_type": "Rectangle",
   "bbox": { "north": 42.0, "south": 37.0, "east": 2.9, "west": -3.5 },
-  "sources": ["openseafeed", "aisstream"],
+  "sources": ["openseafeed", "aisstream", "openwaters"],
   "sampling": {
     "moving_interval_s": 1800,
     "stopped_interval_s": 3600,

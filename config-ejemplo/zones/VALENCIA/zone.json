@@ -23,7 +23,7 @@
     "compress_after_days": 365,
     "compression": "zstd"
   },
-  "sources": ["openseafeed", "aisstream"],
+  "sources": ["openseafeed", "aisstream", "openwaters"],
   "sampling": {
     "moving_interval_s": 60,
     "stopped_interval_s": 600,

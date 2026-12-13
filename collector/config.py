@@ -12,7 +12,7 @@ import shutil
 from dataclasses import dataclass, field
 from pathlib import Path
 
-KNOWN_SOURCES = ("openseafeed", "aisstream")
+KNOWN_SOURCES = ("openseafeed", "aisstream", "openwaters")
 # Zona que abren por defecto el visor, el cuadro de escalas y el recálculo de escalas
 # (no depende del orden alfabético de las carpetas).
 DEFAULT_ZONE_ID = "VALENCIA"
@@ -69,6 +69,7 @@ class Settings:
     api_token: str
     aisstream_key: str = ""
     openseafeed_key: str = ""
+    openwaters_key: str = ""
 
 
 def load_settings(env_path=None):
@@ -76,7 +77,7 @@ def load_settings(env_path=None):
     env = load_env_file(env_path or REPO_ROOT / ".env")
     env.update({k: v for k, v in os.environ.items() if k in (
         "COLLECTOR_ID", "DATA_DIR", "API_HOST", "API_PORT", "API_TOKEN",
-        "AISSTREAM_API_KEY", "OPENSEAFEED_API_KEY")})
+        "AISSTREAM_API_KEY", "OPENSEAFEED_API_KEY", "OPENWATERS_API_KEY")})
 
     collector_id = env.get("COLLECTOR_ID", "").strip()
     if not re.fullmatch(r"[A-Z0-9][A-Z0-9_-]{1,40}", collector_id):
@@ -99,6 +100,7 @@ def load_settings(env_path=None):
         api_token=token,
         aisstream_key=env.get("AISSTREAM_API_KEY", ""),
         openseafeed_key=env.get("OPENSEAFEED_API_KEY", ""),
+        openwaters_key=env.get("OPENWATERS_API_KEY", ""),
     )
 
 

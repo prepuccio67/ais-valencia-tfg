@@ -78,7 +78,8 @@ def setup_logging(data_dir):
 def build_sources(settings, workers):
     """Una conexión por fuente, con un rectángulo por cada zona activa que la usa."""
     sources, disabled = {}, {}
-    keys = {"aisstream": settings.aisstream_key, "openseafeed": settings.openseafeed_key}
+    keys = {"aisstream": settings.aisstream_key, "openseafeed": settings.openseafeed_key,
+            "openwaters": settings.openwaters_key}
     for name, cls in SOURCE_CLASSES.items():
         users = [w for w in workers if name in w.zone.sources]
         if not users:

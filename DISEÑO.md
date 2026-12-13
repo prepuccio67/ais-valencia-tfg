@@ -26,7 +26,8 @@ segmentos entre discos y la reparación de huecos se programan más tarde
 **Collector**: programa sin pantalla, siempre encendido, en el servidor de Oracle.
 Un único proceso hace cuatro cosas:
 
-1. **Adaptadores de fuente.** Hay uno por proveedor (OpenSeaFeed, aisstream).
+1. **Adaptadores de fuente.** Hay uno por proveedor (OpenSeaFeed, aisstream y, desde
+   12/2026, Open Waters AIS, que se adapta al mismo formato; D-24).
    - Cada uno abre **una sola conexión** que cubre el rectángulo envolvente de
      todas las zonas activas.
    - Si la conexión se cae, el adaptador reintenta con esperas crecientes
@@ -78,7 +79,7 @@ ais-valencia-tfg/
 ├── collector/            Código del Collector (paquete Python)
 │   ├── main.py           Punto de arranque
 │   ├── config.py         Lee .env y zones/*/zone.json
-│   ├── sources/          base.py · openseafeed.py · aisstream.py
+│   ├── sources/          base.py · openseafeed.py · aisstream.py · openwaters.py
 │   ├── router.py         Asigna mensajes a zonas
 │   ├── geo.py            Punto en polígono, distancias
 │   ├── zone_worker.py    Muestreo + escritura por zona
@@ -139,7 +140,7 @@ ais-valencia-tfg/
 | Tabla | Qué guarda (en una línea) |
 |---|---|
 | `meta` | Clave/valor: zone_id, collector_id, schema_version, periodo del segmento, geometría de la zona vigente |
-| `source` | Lista de fuentes: 1 = openseafeed, 2 = aisstream; más adelante, `repair:VALENCIA-02`… |
+| `source` | Lista de fuentes: 1 = openseafeed, 2 = aisstream, 3 = openwaters; más adelante, `repair:VALENCIA-02`… |
 | `vessel` | Ficha de cada buque visto en el periodo: MMSI, IMO, nombre, indicativo, tipo, eslora, manga, primera y última vez visto |
 | `voyage_data` | Cada **cambio** de calado, destino o ETA, con su hora |
 | `position` | Posiciones muestreadas (§4) |
@@ -723,7 +724,8 @@ amarrados en la marina) y el 20 % en movimiento.
 
 | Riesgo | Medida |
 |---|---|
-| OpenSeaFeed desaparece o pierde la cobertura de València | Fuente doble desde el primer día; `coverage_minute` lo hace visible |
+| OpenSeaFeed desaparece o pierde la cobertura de València | Fuente doble desde el primer día; `coverage_minute` lo hace visible. Ocurrió el 03/12/2026: sustituida por Open Waters AIS (D-24) |
+| aisstream.io cierra (anunciado para el 31/12/2026) | Open Waters AIS conectada antes del cierre, con dos semanas de solape para comparar (D-24) |
 | Oracle recupera la máquina por inactividad | Cuenta de pago; datos en un disco separado; copias diarias fuera |
 | Se llena el disco | `health` informa del espacio libre; segmentación anual; compresión (fase 6) |
 | Cambio de esquema con datos ya guardados | `meta.schema_version` + scripts de migración numerados |

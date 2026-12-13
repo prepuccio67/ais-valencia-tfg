@@ -99,7 +99,8 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
 }).addTo(map);
 map.attributionControl.addAttribution(
-  'Datos AIS: <a href="https://openseafeed.com">OpenSeaFeed</a> (CC BY 4.0) · <a href="https://aisstream.io">aisstream.io</a>');
+  'Datos AIS: <a href="https://openseafeed.com">OpenSeaFeed</a> (CC BY 4.0) · <a href="https://aisstream.io">aisstream.io</a> · ' +
+  '<a href="https://openwaters.io/ais/">Open Waters AIS</a> (ODbL; incluye <a href="https://www.aishub.net">AISHub contributors</a>)');
 
 // Un buque sigue en el mapa hasta 60 min después de su última posición (los atracados se oyen
 // de media cada ≈ 18 min dentro del puerto) y se atenúa a partir de 30 min.

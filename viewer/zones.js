@@ -283,7 +283,7 @@ function showEditor(zone) {
     el('label', { class: 'f', text: 'Nombre' }), input('name', { value: zone ? zone.name : '' }),
     el('label', { class: 'f', text: 'Descripción' }), input('description', { value: zone ? zone.description : '' }),
     el('label', { class: 'f', text: 'Fuentes AIS' }),
-    el('div', {}, ...['openseafeed', 'aisstream'].map((s) => {
+    el('div', {}, ...['openseafeed', 'aisstream', 'openwaters'].map((s) => {
       f.src[s] = el('input', { type: 'checkbox' });
       f.src[s].checked = !zone || zone.sources.includes(s);
       return el('label', { style: 'margin-right:12px' }, f.src[s], ` ${s}`);

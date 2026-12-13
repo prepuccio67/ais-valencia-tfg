@@ -1,6 +1,6 @@
 # Hoja de ruta
 
-Última actualización: 08/12/2026
+Última actualización: 13/12/2026
 
 ## ✅ Hecho
 - **Versión 0 (GitHub Actions):**
@@ -111,9 +111,10 @@
 - **Revisiones pendientes:**
   - ~~gasto de Oracle 0 € y retención de 93 € liberada~~: comprobado por Marcos el 08/11/2026;
   - el enlace de las copias caduca el 31/12/2027: renovarlo si el proyecto sigue;
-  - **OpenSeaFeed caído desde el 03/12/2026 a las 08:57 UTC** (su servidor de datos no responde;
-    la web sí). La captura sigue solo con aisstream y se reconecta sola. Si sigue caído el 22/12,
-    anotarlo en LIMITACIONES.md y buscar otra fuente gratuita;
+  - **OpenSeaFeed caído desde el 03/12/2026** y **aisstream cierra el 31/12/2026**: nueva fuente
+    Open Waters AIS (D-24), programada el 13/12/2026 (164 tests), **pendiente de desplegar**.
+    Después del despliegue: comparar las dos fuentes con el solape de diciembre y revisar el
+    01/01/2027 que la captura sigue solo con Open Waters;
   - ~~comprobar que la copia diaria incluye la zona `APROXIMACION`~~: comprobado el
     11/11/2026 (copias del 08, 09 y 10/11 hechas y subidas, 0 errores; unas 21.000
     posiciones al día, ≈0,55 GB/año, dentro de lo estimado);

@@ -98,7 +98,7 @@ def build_raw(payload, base=None, zone_id=None):
             raw[key] = str(payload[key])[:200]
     if "sources" in payload:
         if not isinstance(payload["sources"], list) or not payload["sources"]:
-            raise ConfigError("marca al menos una fuente de datos (openseafeed y/o aisstream)")
+            raise ConfigError("marca al menos una fuente de datos (openseafeed, aisstream u openwaters)")
         raw["sources"] = list(payload["sources"])
     if "active" in payload:
         raw["active"] = bool(payload["active"])

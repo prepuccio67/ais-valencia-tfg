@@ -113,7 +113,7 @@ CREATE VIEW IF NOT EXISTS v_event AS
 """
 
 # Fuentes con número fijo, para que el mismo número signifique lo mismo en todas las bases.
-FIXED_SOURCES = {"openseafeed": 1, "aisstream": 2}
+FIXED_SOURCES = {"openseafeed": 1, "aisstream": 2, "openwaters": 3}
 
 # El latido (heartbeat_ts) se guarda en cada volcado, cada 5 s. Tras una caída, si el último
 # latido tiene más de 15 s (3 volcados), se registra el hueco; tras una parada ordenada, siempre.

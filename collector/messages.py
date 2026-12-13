@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """
 Mensaje normalizado: convierte los mensajes JSON de las fuentes en un objeto
-común. OpenSeaFeed y aisstream.io usan el mismo formato ("aisstream-compatible"),
+común. OpenSeaFeed y aisstream.io usan el mismo formato ("aisstream-compatible"); Open Waters
+AIS se adapta a ese formato en sources/openwaters.py,
 con pequeñas diferencias que se resuelven aquí:
   - MetaData: aisstream usa "Latitude"/"latitude" según la versión; OpenSeaFeed
     usa "latitude" y añade "ShipType" e "IMO".

@@ -47,6 +47,10 @@ class WsSource:
                        "dropped_queue_full": 0, "last_error": None}
 
     # -------- personalizable por cada proveedor
+    def adapt(self, obj):
+        """Convierte un mensaje del proveedor al formato aisstream; None = ignorarlo."""
+        return obj
+
     def subscription(self):
         sub = {"BoundingBoxes": self.boxes, "FilterMessageTypes": SUBSCRIBED_TYPES}
         if self.api_key:
@@ -163,6 +167,9 @@ class WsSource:
             return
         if isinstance(obj, dict) and ("error" in obj or "Error" in obj):
             raise SourceError(str(obj.get("error") or obj.get("Error")))
+        obj = self.adapt(obj)
+        if obj is None:
+            return
         if isinstance(obj, dict) and obj.get("MessageType") == "SubscriptionConfirmation":
             log.info("[%s] suscripción confirmada %s", self.name, obj.get("Message"))
             return

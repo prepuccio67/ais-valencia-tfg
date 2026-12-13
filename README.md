@@ -3,8 +3,9 @@
 Captura 24/7 de posiciones AIS de buques para estudiar los tiempos de espera en
 las terminales de contenedores del Puerto de València.
 
-- **Collector:** programa sin pantalla que escucha dos fuentes AIS (OpenSeaFeed
-  y aisstream.io), guarda una muestra de posiciones en SQLite y ofrece una API.
+- **Collector:** programa sin pantalla que escucha varias fuentes AIS (aisstream.io
+  hasta su cierre el 31/12/2026, Open Waters AIS desde el 12/2026 y OpenSeaFeed, caído
+  desde el 03/12/2026), guarda una muestra de posiciones en SQLite y ofrece una API.
 - **Viewer:** visor web con mapa que sirve el propio Collector (ver «El visor»).
 
 Documentación: [DISEÑO.md](DISEÑO.md) · [ROADMAP.md](ROADMAP.md) ·

@@ -37,6 +37,20 @@ tribunal. Cada una indica cómo se mide o se mitiga.
     de la zona `APROXIMACION` y el script `scripts/prueba_aproximacion.py`.
 - **Licencias:** los datos de OpenSeaFeed son CC BY 4.0 (hay que citarlos).
   aisstream no publica condiciones de uso [VERIFICAR con aisstream].
+- **Cambio de fuentes a mitad de la captura (D-24).** OpenSeaFeed dejó de enviar el
+  03/12/2026; aisstream cierra el 31/12/2026. Desde 12/2026 se usa Open Waters AIS
+  (voluntarios + AISHub). Los periodos tienen fuentes distintas: del 29/10 al 03/12, OpenSeaFeed
+  + aisstream; del 03/12 al despliegue de D-24, solo aisstream; hasta el 31/12, aisstream + Open
+  Waters; desde el 01/01/2027, solo Open Waters (y OpenSeaFeed si vuelve). *Medida:*
+  `coverage_minute` por fuente; el solape de diciembre permite comparar las dos.
+- **Retraso de AISHub.** Las posiciones de AISHub llegan en instantáneas de ≈ 1 min (p90 de
+  111 s en la prueba). Con el muestreo (1 posición/min en marcha, 1 cada 10 min parado) y la
+  tolerancia de 15 min no cambia el cálculo de escalas, pero las horas pueden ir hasta ≈ 2 min
+  por detrás.
+- **Licencias de Open Waters.** Datos de voluntarios: ODbL 1.0 («Contains information from the
+  Open Waters AIS volunteer database»); AISHub: «Data: AISHub contributors», que no permite
+  redistribuir las posiciones en bruto. El nivel gratuito es para uso no comercial (un TFG lo es).
+  En la memoria se publican cifras agregadas, no los datos en bruto.
 - **Las dos fuentes no ven lo mismo.** En la prueba de 30 min del 28/10/2026:
   - aisstream: 1.093 mensajes con hora válida, unos 31 buques por minuto y un
     retraso medio de unos 6,5 s;

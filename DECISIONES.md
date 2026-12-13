@@ -488,3 +488,25 @@ fuentes de la Fase 0 se consultaron el 28/10/2026.
   mapa. Solo cambia la vista: la captura, las escalas y las esperas no cambian.
 - **Desplegado el 08/12/2026** (solo `viewer/app.js`, sin reiniciar el servicio; copia en el servidor:
   `app.js.antes-ventana60-2026-12-08`). 151 tests en verde.
+
+## D-24 · 13/12/2026 · Nueva fuente: Open Waters AIS (sustituye a OpenSeaFeed y a aisstream)
+- **Situación:** OpenSeaFeed no envía datos desde el 03/12/2026 a las 08:57 UTC (su servidor de
+  datos no responde; sin aviso público). aisstream.io anuncia en su GitHub que cierra el
+  **31/12/2026** y ya no admite altas. Sin hacer nada, la captura se quedaría sin fuentes el
+  01/01/2027.
+- **Decisión:** añadir **Open Waters AIS** (`collector/sources/openwaters.py`, fuente número 3),
+  red abierta que junta antenas de voluntarios, AISHub y (hasta su cierre) aisstream.io.
+  - WebSocket `/v1` sin clave (nivel anónimo, gratis para uso no comercial: 2 conexiones,
+    20 mensajes/s y 100 grados²; las dos zonas ocupan ≈ 32 grados²). Ficha personal opcional
+    (`OPENWATERS_API_KEY`).
+  - Se **descartan los mensajes que Open Waters reenvía de aisstream**, para que las fuentes sean
+    independientes y la comparación mida lo que quedará tras el cierre.
+  - aisstream y OpenSeaFeed se mantienen configuradas: aisstream hasta su cierre (dos semanas de
+    solape para comparar) y OpenSeaFeed por si vuelve (se reconecta sola).
+  - Corrección de los huecos de zona: una fuente añadida a mitad de la captura cuenta como «sin
+    datos» antes de su primer dato, para que los huecos de zona antiguos no desaparezcan.
+- **Motivo:** prueba de 5 min del 13/12/2026 desde el PC: en VALENCIA, ≈ 2.400 mensajes/h sin
+  contar los de aisstream (AISHub y voluntarios), frente a ≈ 1.600/h que llegan ahora de
+  aisstream directo; prueba de 2 min con el código nuevo: 601 mensajes útiles, retraso de las
+  posiciones de mediana 0 s y p90 111 s (AISHub va ≈ 1 min por detrás).
+- 164 tests en verde. **Pendiente de desplegar** (con el «sí» de Marcos).
