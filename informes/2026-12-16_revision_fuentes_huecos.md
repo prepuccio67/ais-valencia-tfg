@@ -199,7 +199,9 @@ del portal coincide con la nuestra.
 
 - **Documentos de la Autoridad Portuaria:** MSC Terminal tiene el Muelle Transversal de Costa (770 m). El
   **Muelle de Costa** (530 m) es de CSP, junto con Príncipe Felipe y Este. Fuentes:
-  https://www.valenciaport.com/servicio/msc-terminal-valencia/ y el cuadernillo del puerto (versión 1.1,
+  la ficha de CSP, que nombra sus tres muelles
+  (https://www.valenciaport.com/servicio/noatum-container-terminal-valencia/), la de MSC
+  (https://www.valenciaport.com/servicio/msc-terminal-valencia/) y el cuadernillo del puerto (versión 1.1,
   01/11/2023): https://www.valenciaport.com/wp-content/uploads/CUADERNILLO-VALENCIA-1.1.pdf
 - **Nuestros datos:** de las 129 escalas en nuestro recinto MSC que están en el portal, 78 figuran en CSP
   y 51 en MSC. En el lado oeste (más allá de 0,327° O) son de CSP 61 de 72; en el resto, 17 de 57.
@@ -215,6 +217,9 @@ del portal coincide con la nuestra.
 | MSC | 92 escalas, 10,8 h | 37 escalas, 10,2 h |
 | CSP | 85 escalas, 36,1 h | 138 escalas, 25,2 h |
 | APM | 62 escalas, 11,1 h | 64 escalas, 14,1 h |
+
+**Qué falta:** las fuentes oficiales dicen de quién es cada muelle, pero no dan coordenadas. Que la parte
+oeste de nuestro recinto sea el Muelle de Costa se deduce de las posiciones y del portal.
 
 **Corrección propuesta:** dividir el recinto por la línea del Muelle de Costa, con el plano oficial
 delante, y recalcular. Afecta a todo lo que se dé por terminal, no a las esperas totales.
