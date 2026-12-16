@@ -60,24 +60,24 @@ La base de datos solo guarda la primera fuente que trae cada dato, así que no s
 tipos de mensaje. Para eso se escucharon las dos fuentes a la vez desde el PC, sin tocar el servidor.
 
 <!--ESCUCHA-->
-Escucha del 16/12/2026, 20:11–20:25 UTC (14 minutos; **parcial**: se actualizará cuando acabe, a las 22:11).
+Escucha del 16/12/2026, 20:11–21:49 UTC (98 minutos; **parcial**: se actualizará cuando acabe, a las 22:11).
 
 | Por hora | VALENCIA · aisstream | VALENCIA · Open Waters | APROX. · aisstream | APROX. · Open Waters |
 |---|---|---|---|---|
-| Posiciones (tipos 1, 2, 3, 18, 19) | 770 | 1.973 | 4.004 | 22.553 |
-| Datos del viaje (tipo 5: destino, ETA, calado) | 341 | 71 | 1.744 | 999 |
-| Datos fijos (tipo 24, buques pequeños, sin ETA) | 549 | 0 | 2.110 | 2.747 |
-| Mensajes de tipo 5 sin ETA | 12 de 82 | 1 de 17 | 31 de 419 | 61 de 240 |
-| Portacontenedores con ETA recibida | 9 de 12 (75 %) | 2 de 12 (17 %) | 11 de 19 (58 %) | 8 de 19 (42 %) |
-| Carga de 100 m o más con ETA recibida | 12 de 13 (92 %) | 4 de 13 (31 %) | 31 de 46 (67 %) | 21 de 46 (46 %) |
+| Posiciones (tipos 1, 2, 3, 18, 19) | 783 | 2.439 | 4.067 | 24.654 |
+| Datos del viaje (tipo 5: destino, ETA, calado) | 309 | 69 | 1.817 | 1.046 |
+| Datos fijos (tipo 24, buques pequeños, sin ETA) | 509 | 0 | 2.000 | 2.563 |
+| Mensajes de tipo 5 sin ETA | 82 de 505 | 16 de 113 | 219 de 2972 | 461 de 1710 |
+| Portacontenedores con ETA recibida | 12 de 12 (100 %) | 9 de 12 (75 %) | 18 de 21 (86 %) | 17 de 21 (81 %) |
+| Carga de 100 m o más con ETA recibida | 17 de 18 (94 %) | 14 de 18 (78 %) | 50 de 69 (72 %) | 47 de 69 (68 %) |
 
 **De dónde salen los datos del viaje de Open Waters** (mensajes de tipo 5; entre paréntesis, los que llegan sin ETA):
 
 | Red de origen | VALENCIA | APROXIMACION |
 |---|---|---|
-| Antenas de voluntarios («station») | 16 (0) | 192 (17) |
-| AISHub | 1 (1) | 14 (10) |
-| Voluntarios por «udp» | 0 (0) | 34 (34) |
+| Antenas de voluntarios («station») | 98 (7) | 1312 (123) |
+| AISHub | 15 (9) | 137 (77) |
+| Voluntarios por «udp» | 0 (0) | 261 (261) |
 
 - *Portacontenedores*: buques que ya han atracado en una terminal de contenedores de València.
 - El porcentaje es de los vistos **durante la escucha**, no de un día entero.
@@ -118,7 +118,7 @@ ya había traído una. No significa que aisstream funcione peor. No hay casos a 
 
 ### Error encontrado (descrito, no corregido)
 - **Qué pasa:** en la escucha, la red «udp» de Open Waters mandó todos sus datos del viaje con destino y
-  calado, pero sin ETA; AISHub, casi siempre sin ella. En VALENCIA casi no llegaron mensajes de esas dos
+  calado, pero sin ETA; AISHub, más de la mitad de las veces sin ella. En VALENCIA casi no llegaron mensajes de esas dos
   redes, así que allí la causa no está confirmada. El Collector lo guarda como un cambio y la ETA conocida queda vacía hasta el siguiente mensaje
   completo. Un solo buque acumuló así 236 cambios guardados en tres días.
 - **Qué provoca:** casos `SIN_ETA` falsos en los horizontes fijos. Los cambios de viaje sin ETA en
@@ -138,7 +138,7 @@ ya había traído una. No significa que aisstream funcione peor. No hay casos a 
 | **ValenciaportPCS** (web pública) | Publica la llegada prevista oficial de cada escala, además de la terminal | Es otra ETA (la del consignatario, no la del AIS). Las condiciones para copiar datos de forma automática no están comprobadas |
 | **OpenSeaFeed**, si vuelve | Ya está programada: se reconecta sola | Caída desde el 03/12, sin aviso |
 
-AISHub directo no aporta nada sin receptor propio: Open Waters ya lo incluye, y de esa red casi no llegan
+AISHub directo no aporta nada sin receptor propio: Open Waters ya lo incluye, y de esa red llegan pocos
 mensajes con ETA. Condiciones consultadas el 16/12/2026 en https://www.aishub.net/join-us y
 https://openwaters.io/ais/alternatives/aisstream/.
 
