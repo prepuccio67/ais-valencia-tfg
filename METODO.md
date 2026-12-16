@@ -862,6 +862,9 @@ semanas de datos.
 
 ### Bibliografía (7c.1)
 
+La lista completa, con el estado de comprobación de cada fuente (también las de datos AIS), está en
+`02_bibliografia/bibliografia_APA.md`, fuera del repositorio. Si algo no coincide, vale la de allí.
+
 - GloMEEP Project Coordination Unit & Global Industry Alliance for Low Carbon
   Shipping. (2020). *Just in time arrival guide: Barriers and potential
   solutions*. International Maritime Organization.
@@ -882,22 +885,20 @@ semanas de datos.
   onboard operational use of shipborne automatic identification systems (AIS)*
   (Resolución A.1106(29), adoptada el 2 de diciembre de 2015).
   https://wwwcdn.imo.org/localresources/en/OurWork/Safety/Documents/AIS/Resolution%20A.1106(29).pdf
-- International Maritime Organization. (s. f.). *Guidance on the use of the
+- International Maritime Organization. (2004). *Guidance on the use of the
   UN/LOCODE in the destination field in AIS messages* (SN/Circ.244).
   https://www.navcen.uscg.gov/sites/default/files/pdf/NAIS/IMO_SN_Circ244_AIS_UNLOCODE.pdf
-  [VERIFICAR año]
-- International Telecommunication Union. (2014). *Technical characteristics for
-  an automatic identification system using time division multiple access in the
-  VHF maritime mobile frequency band* (Recomendación ITU-R M.1371-5).
-  https://www.itu.int/rec/R-REC-M.1371 [VERIFICAR el año en la ficha de la ITU]
+- International Telecommunication Union. (2026). *Technical characteristics for VHF
+  automatic identification system using time division multiple access in the
+  maritime mobile service* (Recomendación ITU-R M.1371-6).
+  https://www.itu.int/rec/R-REC-M.1371
 - Ma, J., Zhou, Y., & Zhu, Z. (2023). Identification and analysis of ship waiting behavior outside
   the port based on AIS data. *Scientific Reports, 13*(1), Artículo 11267.
   https://doi.org/10.1038/s41598-023-38080-2
 - Michaelides, M. P., Herodotou, H., Lind, M., & Watson, R. T. (2019). Port-2-port
   communication enhancing short sea shipping performance: The case study of Cyprus
   and the Eastern Mediterranean. *Sustainability, 11*(7), Artículo 1912.
-  https://doi.org/10.3390/su11071912 [VERIFICAR: datos tomados de la bibliografía de
-  Rosa et al. (2026), sin comprobar en el original]
+  https://doi.org/10.3390/su11071912 (comprobada el 16/12/2026; sin leer)
 - Autoridad Portuaria de Valencia. (2026). *Tiempos medios de escala en el Puerto de Valencia*
   [Panel de datos, 1.er semestre de 2026]. Recuperado el 15 de noviembre de 2026, de
   https://www.valenciaport.com/datos/indices/tiempos-medios-escala-puerto-valencia/
