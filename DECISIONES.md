@@ -383,7 +383,10 @@ fuentes de la Fase 0 se consultaron el 28/10/2026.
   el tutor el periodo de las esperas y la fecha de corte.
 
 ## D-20 · 15/11/2026 · `eta-v1` aprobado como provisional, con 4 cambios
-- **Decisión (de Marcos, pendiente del visto bueno del tutor):** se aprueba el método
+- **Aprobado por el tutor el 02/12/2026** (fuente: `00_estado_TFG.md`), con la condición de dejar
+  documentado en qué se basa cada regla y por qué. Cumplida el 16/12/2026 con la tabla
+  «Justificación de cada regla» de METODO.md (7c.1).
+- **Decisión (de Marcos):** se aprueba el método
   `eta-v1` de METODO.md (7c.1) como provisional y se programa, porque solo lee datos y
   se puede recalcular. Cambios:
   1. **Indicador «última ETA»:** la última ETA válida emitida antes de la llegada real,
@@ -411,7 +414,8 @@ fuentes de la Fase 0 se consultaron el 28/10/2026.
   los horizontes de 0–1 h y deja `ATRAQUE` casi sin casos (82–85 % caducadas). Está
   programada la alternativa «caducada si ya había pasado al emitirla»
   (`caducada_referencia: "emision"`), que cambia 901 de 4104 casos.
-- **Decisión de Marcos del 15/11/2026, pendiente del tutor:**
+- **Decisión de Marcos del 15/11/2026; regla de caducidad confirmada por el tutor el 16/12/2026**
+  (según Marcos: «emisión» como principal y «t_ref» como sensibilidad):
   - **Regla principal de caducidad: «emisión»** (caducada solo si la ETA ya había pasado
     más de 1 h cuando el buque la emitió). No excluye los retrasos y es comparable con
     Rosa et al. (2026) y Chu et al. (2024).
@@ -424,12 +428,15 @@ fuentes de la Fase 0 se consultaron el 28/10/2026.
     ETA olvidadas.
 - **Desplegado el 15/11/2026 a las 19:05 UTC** (reinicio ordenado; la captura sigue sin
   errores). Lista de revisión guardada en `informes/eta_revision_24h_2026-11-15.csv`.
-- **Pendiente:** visto bueno del tutor (método y regla de caducidad); revisar a mano los
-  casos de más de 24 h; gráfico del error por horizonte y capa del punto de embarque de
+- **Pendiente:** ~~visto bueno del tutor~~ (02 y 16/12/2026); ~~revisar a mano los
+  casos de más de 24 h~~ (15/11/2026, D-21); gráfico del error por horizonte y capa del punto de embarque de
   prácticos en el visor.
 
 ## D-21 · 15/11/2026 · `escalas-v3` aprobado en parte; reglas nuevas de `eta-v1`
-- **Decisión de Marcos (sin programar; el método se congelará cuando se decida el umbral):**
+- **Actualización:** programado y desplegado el 15/11/2026 (D-22). Las reglas de `eta-v1` quedan
+  **aprobadas por el tutor el 02/12/2026** (fuente: `00_estado_TFG.md`), con la condición de
+  documentar el método (hecho: METODO.md, «Justificación de cada regla»).
+- **Decisión de Marcos (entonces sin programar; el método se congelaría al decidir el umbral):**
   - `escalas-v3`: la espera **sigue viva** mientras el buque esté en el área de espera; se **unen
     las esperas partidas** (una escala «sin atraque» con la siguiente del mismo buque si empieza en
     menos de 72 h y no hay indicios de otro puerto entre medias); **área de espera de 25 NM** desde
@@ -517,3 +524,23 @@ fuentes de la Fase 0 se consultaron el 28/10/2026.
   reconexión automática; los huecos de zona antiguos se conservan.
 - **Citar siempre las fuentes** en la memoria, figuras e informes (petición de Marcos), con la
   frase de LIMITACIONES.md («Licencias de Open Waters»). Solo cifras agregadas y figuras.
+
+## D-25 · 16/12/2026 · Revisión antes del cierre de aisstream: hallazgos y propuestas (sin decidir)
+- **Qué es:** revisión de solo lectura pedida por Marcos. No se ha cambiado ni desplegado nada.
+  Detalle y cifras: `informes/2026-12-16_revision_fuentes_huecos.md`.
+- **Decidido:** la regla de caducidad «emisión», con «t_ref» como sensibilidad, queda confirmada por el
+  tutor (ver D-20).
+- **Pendiente del «sí» de Marcos:**
+  1. **ETA vacías de Open Waters.** Propuesta: al leer los datos en `eta-v1`, un mensaje sin ETA con el
+     mismo destino y calado no borra la ETA anterior. Alternativa: hacerlo al guardar
+     (`add_voyage`), que toca la captura y no arregla lo ya guardado. Efecto medido: de 5 a 10 casos
+     a 12 h.
+  2. **Recinto de MSC.** Contiene el Muelle de Costa, que es de CSP según la Autoridad Portuaria; 78 de
+     129 escalas figuran en CSP en ValenciaportPCS. Propuesta: dividirlo con el plano oficial delante y
+     recalcular. Es corregir un error, no cambiar una regla de `escalas-v3` (D-22). Corrige también el
+     motivo de D-16: que cada naviera atraque en «su» terminal no se cumple para MSC.
+  3. **`supervivencia-v1`** (Kaplan-Meier para las esperas sin terminar): propuesta en METODO.md.
+  4. **Vueltas al fondeo:** decidir si la segunda espera de una misma visita cuenta como espera de
+     puerto (19 casos).
+- **Detalle menor:** el aviso de `collector/eta_accuracy.py` todavía dice que falta el visto bueno del
+  tutor. Conviene cambiar el texto en el próximo despliegue.

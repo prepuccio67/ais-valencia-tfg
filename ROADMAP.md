@@ -1,6 +1,6 @@
 # Hoja de ruta
 
-Última actualización: 13/12/2026
+Última actualización: 16/12/2026
 
 ## ✅ Hecho
 - **Versión 0 (GitHub Actions):**
@@ -92,12 +92,12 @@
 ## 🔄 En curso
 - **Fase 7c. Núcleo del TFG** (método en METODO.md; cada módulo se aprueba antes
   de programarlo):
-  - 7c.1, precisión de la ETA declarada (`eta-v1`): **aprobado como provisional el
-    15/11/2026 (D-20) y desplegado** (141 tests). Regla de caducidad «emisión» con «t_ref»
-    como sensibilidad (decisión de Marcos, pendiente del tutor). Pendiente: revisar a mano
+  - 7c.1, precisión de la ETA declarada (`eta-v1`): **desplegado el 15/11/2026 y aprobado por el
+    tutor el 02/12/2026** (D-20), con cada regla justificada en METODO.md (16/12). Regla de
+    caducidad «emisión», con «t_ref» como sensibilidad: confirmada por el tutor el 16/12. Pendiente:
     gráfico del error por horizonte y capa de prácticos. Revisados a mano los 9 casos de más
-    de 24 h (15/11): ninguno es un retraso real; propuestas las reglas `ESCALA_ANTERIOR` y
-    «ETA de atraque» (sin programar);
+    de 24 h (15/11): ninguno es un retraso real; de ahí salen las reglas
+    `ESCALA_ANTERIOR` y «ETA de atraque» (desplegadas, D-21);
   - **`escalas-v3` congelado el 15/11/2026 (D-22)**, programado y desplegado (151 tests): espera con
     histéresis, área de 25 NM, uniones, mínimo de 1 h, espera doble (fondeadero oficial / total),
     sensibilidad de 1,0 y 3,9 kn y merodeo lento. En el cuadro: espera doble y comparación con la APV;
@@ -113,8 +113,12 @@
   - el enlace de las copias caduca el 31/12/2027: renovarlo si el proyecto sigue;
   - **OpenSeaFeed caído desde el 03/12/2026** y **aisstream cierra el 31/12/2026**: nueva fuente
     Open Waters AIS (D-24), programada (164 tests) y **desplegada el 13/12/2026 a las 15:21 UTC**.
-    Después del despliegue: comparar las dos fuentes con el solape de diciembre y revisar el
-    01/01/2027 que la captura sigue solo con Open Waters;
+    Comparadas el 16/12/2026 (D-25): Open Waters basta para escalas y esperas; para la ETA, hay que
+    tratar los mensajes que llegan sin ella. Revisar el 01/01/2027 que la captura sigue solo con
+    Open Waters;
+  - **por decidir (D-25):** ETA vacías de Open Waters, **recinto de MSC (incluye un muelle de CSP: no
+    usar cifras por terminal)**, `supervivencia-v1` y vueltas al fondeo;
+  - validar a mano 10 escalas con ValenciaportPCS (`../datos/validacion_pcs_10_escalas.csv`);
   - ~~comprobar que la copia diaria incluye la zona `APROXIMACION`~~: comprobado el
     11/11/2026 (copias del 08, 09 y 10/11 hechas y subidas, 0 errores; unas 21.000
     posiciones al día, ≈0,55 GB/año, dentro de lo estimado);
@@ -124,7 +128,7 @@
 ## ⏳ Pendiente
 | Fase | Contenido |
 |---|---|
-| 7b | **Pendientes del análisis:** revisar los recintos de las terminales (sobre todo APM) con el plano de la Autoridad Portuaria; tabla de navieras (`operator`); con varias semanas de datos, tratar las esperas sin terminar con un análisis de supervivencia (Kaplan-Meier); «permanencias» y «fundido temporal» del visor |
+| 7b | **Pendientes del análisis:** revisar los recintos de las terminales (sobre todo **MSC**, ver D-25) con el plano de la Autoridad Portuaria; tabla de navieras (`operator`); con varias semanas de datos, tratar las esperas sin terminar con un análisis de supervivencia (Kaplan-Meier): propuesta `supervivencia-v1` en METODO.md y ensayo hecho (16/12/2026); «permanencias» y «fundido temporal» del visor |
 | 8 | (Opcional) Reparación de huecos entre dos Collectors de la misma zona |
 
 

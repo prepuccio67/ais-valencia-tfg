@@ -7,8 +7,9 @@ confirmar en la fuente original, con indicación de dónde comprobarlo.
 
 | Módulo | Versión del método | Estado |
 |---|---|---|
-| 7c.1 Precisión de la ETA declarada | `eta-v1` | **Aprobado como provisional (15/11/2026), pendiente del tutor** (D-20); desplegado el 15/11/2026 |
-| 7c.2 Combustible, CO₂ y coste EU ETS de la espera | `emisiones-v1` | Pendiente |
+| 7c.1 Precisión de la ETA declarada | `eta-v1` | **Aprobado por el tutor el 02/12/2026**, con la condición de documentarlo (D-20; ver «Justificación de cada regla»); desplegado el 15/11/2026 |
+| Esperas sin terminar (Kaplan-Meier) | `supervivencia-v1` | **Propuesta (16/12/2026)**, sin programar; ver el apartado al final |
+| 7c.2 Combustible, CO₂ y coste EU ETS de la espera | `emisiones-v1` | **Propuesto y decidido por Marcos el 13/12/2026** (sin programar; ver apartado al final) |
 | 7c.3 Escenarios de llegada *just in time* | `jit-v1` | Pendiente |
 | Escalas: unir las esperas partidas | `escalas-v3` | **Congelado el 15/11/2026 (D-22)**: programado y desplegado; desde ahora solo se corrigen errores |
 | Escalas: completar con la zona de aproximación | `escalas-v2` | **Aprobado y desplegado (11/11/2026, D-19)** |
@@ -593,9 +594,9 @@ y se publican todos, no solo los utilizables.
 | `ETA_IMPOSIBLE` | ETA a más de 30 días de *t_ref* | No |
 | `ESCALA_EXCLUIDA` | Escala `EXCLUIDA` en `escalas-v1` (sin atraque o espera de más de 10 días) | No |
 | `LLEGADA_NO_VISTA` | No se observó el suceso de llegada de esa definición (p. ej., el buque apareció ya fondeado) | No |
-| `ESCALA_ANTERIOR` *(aprobado el 15/11/2026, D-21; sin programar)* | La ETA se emitió antes de que terminara la escala anterior del mismo buque, o *t_ref* cae antes de ese final: la ETA es de la escala anterior | No |
+| `ESCALA_ANTERIOR` *(aprobado y desplegado el 15/11/2026, D-21)* | La ETA se emitió antes de que terminara la escala anterior del mismo buque, o *t_ref* cae antes de ese final: la ETA es de la escala anterior | No |
 
-> **Regla de caducidad: decisión de Marcos del 15/11/2026, pendiente del tutor (D-20).**
+> **Regla de caducidad: decisión de Marcos del 15/11/2026, confirmada por el tutor el 16/12/2026 (D-20).**
 > - **Regla principal, «emisión»** (`caducada_referencia: "emision"`): una ETA es caducada
 >   solo si ya había pasado más de 1 h cuando el buque la emitió. Así se quitan las ETA
 >   olvidadas (de un viaje anterior) sin quitar los retrasos. Un buque que llega 3 h tarde
@@ -655,7 +656,7 @@ segundo plano, porque unos pocos errores muy grandes los mueven mucho.
 | % de ETA en punto (minuto 00) | — | Precisión con la que se declara: si casi todas acaban en :00, la ETA se redondea a la hora |
 | Antelación mediana (solo «última ETA») | mediana de *T* − hora de emisión | Con cuánto tiempo se emitió la última ETA válida |
 
-**Categoría «ETA de atraque»** *(aprobada el 15/11/2026, D-21; sin programar; contada, no
+**Categoría «ETA de atraque»** *(aprobada y desplegada el 15/11/2026, D-21; contada, no
 descartada)*. En las escalas con al menos 3 h de espera, un caso utilizable de `ZONA_ESPERA` se
 marca como «ETA de atraque» si la ETA está más cerca del atraque que de la llegada a la zona de
 espera. Entra en las estadísticas igual que los demás, y se informa de qué porcentaje de buques
@@ -708,11 +709,35 @@ fuente y fecha.
 | `destinos_valencia` | `ESVLC`, `ES VLC`, `VLC`, `VALENCIA`, `VALENCIA PORT` | — | Valores observados y UN/LOCODE |
 | `bootstrap_remuestreos` | 2000 | — | Habitual; con tan pocos datos el cálculo es instantáneo (semilla fija: resultado repetible) |
 | `ultima_eta` | sí | — | Indicador «última ETA» (15/11/2026) |
-| `caducada_referencia` | `emision` | — | Regla principal (decisión de Marcos del 15/11/2026, pendiente del tutor; apartado 7) |
+| `caducada_referencia` | `emision` | — | Regla principal (decisión de Marcos del 15/11/2026, confirmada por el tutor el 16/12/2026; apartado 7) |
 | `sensibilidad_caducada_referencia` | `t_ref` | — | Análisis de sensibilidad: la regla aprobada el 04/11 |
 | `revision_umbral_h` | 24 | h | Los casos con error mayor se listan para revisarlos a mano |
 | `bootstrap_min_n` | 10 | escalas | Intervalo de confianza de la mediana solo con 10 casos o más |
 | `llegada_vista_h` | 1 | h | La entrada en el recinto cuenta como vista si hay una posición fuera menos de 1 h antes |
+
+### Justificación de cada regla
+
+Condición del tutor al aprobar `eta-v1` (02/12/2026): dejar escrito en qué se basa cada regla y por
+qué. «Decisión propia» significa que no se ha encontrado una fuente que fije ese valor.
+
+| Regla | Valor | Por qué | Fuente |
+|---|---|---|---|
+| Punto de llegada | `ZONA_ESPERA`: empieza la espera o, si no espera, entra en el recinto | El capitán declara cuándo llega al puerto, no cuándo le darán muelle. Medir contra el atraque mezclaría el error del buque con la cola del puerto | Rosa et al. (2026): entrada en la jurisdicción del puerto; Chu et al. (2024): llegada a aguas de Hong Kong. El punto exacto (primera espera) es una adaptación propia al AIS |
+| Última ETA | Última ETA válida emitida antes de llegar, con su antelación | Es la mejor información que tuvo el puerto y la que da más casos | Rosa et al. (2026) |
+| Horizontes | 72, 48, 24, 12, 6, 2, 1 y 0 h antes de llegar | Cuanto antes se conoce la ETA, más sirve para planificar; los cortos son los que mejor se miden con esta cobertura | Medir por tramos de antelación: Chu et al. (2024). Los valores: encargo del TFG y decisión propia (los de 12 h o menos, por la cobertura) |
+| Banda de ±0,5 h | % de casos con error de 30 min o menos | Es el criterio de «a tiempo», y permite comparar con Sines | Rosa et al. (2026); Michaelides et al. (2019) |
+| % en ±1 h | % de casos con error de 1 h o menos | Permite comparar con Hong Kong; además, muchas ETA se redondean a la hora | Chu et al. (2024). Las bandas de ±2 y ±6 h: encargo del TFG |
+| Mediana | Cifra principal | Es el caso típico: unos pocos errores enormes no la mueven | Rosa et al. (2026): los errores son asimétricos y la media engaña |
+| MAE (error medio sin signo) | Segundo plano | Dice cuántas horas se falla de media, sin que se compensen adelantos y retrasos | Chu et al. (2024) |
+| RMSE (como el MAE, pero castiga más los errores grandes) | Segundo plano | Comparable con otros estudios; se separa del MAE cuando hay casos extremos | Chu et al. (2024) |
+| Signo del error | *e* = ETA − llegada real; positivo = llegó antes de lo declarado | Hay que fijarlo para no confundir adelantos con retrasos | Rosa et al. (2026). La fórmula del sesgo de Chu et al. (2024, ec. 5) usa el contrario |
+| Caducidad («emisión») | Fuera si la ETA ya había pasado más de 1 h cuando el buque la emitió | Quita las ETA olvidadas de otro viaje sin quitar los retrasos reales | Decisión propia, **confirmada por el tutor el 16/12/2026**. Coherente con Rosa et al. (2026) y Chu et al. (2024), que no excluyen los retrasos. La tolerancia de 1 h es decisión propia: por debajo puede ser un simple retraso |
+| Sensibilidad «t_ref» | Se repite el cálculo quitando las ETA pasadas más de 1 h en el momento de mirar | Enseña cuánto cambia el resultado con la regla anterior, que excluye retrasos reales | Decisión propia, confirmada por el tutor el 16/12/2026 |
+| `ESCALA_ANTERIOR` | Fuera si la ETA se emitió antes de acabar la escala anterior del mismo buque | Esa ETA era de otra visita: compararla con esta da errores falsos de días | Decisión propia, por la revisión manual del 15/11/2026 (3 de los 9 casos de más de 24 h): `informes/revision_eta_24h_fichas_2026-11-15.md` |
+| «ETA de atraque» | Con 3 h o más de espera, se marca si la ETA está más cerca del atraque que de la llegada; se cuenta, no se quita | Algunos buques declaran la hora de muelle. Quitarlos mejoraría el resultado de forma artificial | Decisión propia, por la misma revisión (2 de los 9 casos: MSC FEBE y ONE MANEUVER) |
+
+Referencias completas: al final del documento de 7c.1 y en `02_bibliografia/bibliografia_APA.md`
+(n.º 4, 31 y 44). Michaelides et al. (2019) se cita a través de Rosa et al. (2026).
 
 ### 10. Resultados y dónde se verán (desplegado el 15/11/2026)
 
@@ -890,3 +915,120 @@ semanas de datos.
   (2021). Design and development of an AIoT architecture for introducing a vessel
   ETA cognitive service in a legacy port management solution. *Sensors, 21*(23),
   8133. https://doi.org/10.3390/s21238133
+
+
+---
+
+## Combustible, CO₂ y coste EU ETS de la espera (`emisiones-v1`, propuesto el 13/12/2026)
+
+> Decidido por Marcos el 13/12/2026 en el chat del proyecto TFG. **Todas las fuentes comprobadas el 13/12/2026: no quedan [VERIFICAR].** Falta solo la muestra manual de VesselFinder y programarlo. Reglas del EU ETS aprobadas por el tutor el 02/12/2026.
+> Sin programar. Explicación didáctica completa en los apuntes del TFG (Docs, «Apuntes del TFG — entender mi trabajo», tema 4).
+
+### Qué se mide
+El combustible que queman los motores auxiliares y la caldera durante la **espera total en el área** (`escalas-v3`), con el motor principal apagado. No es el ahorro del JIT (eso es `jit-v1`).
+
+### Fórmula
+- Combustible (t) = h × (P_aux × 185 + P_cald × 320) / 10⁶
+- CO₂ (t) = combustible × 3,206
+- CO₂e (t) = combustible × (3,206 + 0,00005 × 28 + 0,00018 × 265) = combustible × **3,255** (MDO)
+  - Factores del MDO/MGO (t de gas por t de combustible): CO₂ 3,206 · CH₄ 0,00005 · N₂O 0,00018; sin metano no quemado (*slip*) para el MDO. Fuente: Reglamento Delegado (UE) 2023/2776, anexo (nueva parte A del anexo I del Reglamento (UE) 2015/757). Comprobado en EUR-Lex el 13/12/2026.
+  - Potenciales de calentamiento a 100 años: CH₄ 28 · N₂O 265 (IPCC AR5). Fuente: Reglamento Delegado (UE) 2020/1044, anexo I, al que remite el 2023/2776. Comprobado en EUR-Lex el 13/12/2026.
+  - El CH₄ y el N₂O suben el resultado un 1,5 % respecto al CO₂ solo.
+- Coste (€) = CO₂e × cobertura × precio EUA
+
+### Parámetros y fuentes (Fourth IMO GHG Study 2020, PDF en `02_bibliografia/pdf/IMO_2021_Fourth_GHG_Study.pdf`)
+- Potencias fondeado (tabla 17, «Anchored», portacontenedores), kW auxiliares / caldera:
+  0–999 TEU 450/250 · 1.000–1.999 910/340 · 2.000–2.999 910/450 · 3.000–4.999 1.350/480 · 5.000–7.999 1.400/580 ·
+  8.000–11.999 1.600/620 · 12.000–14.499 1.800/630 · 14.500–19.999 1.950/630 · ≥ 20.000 1.950/700.
+- Consumo específico (tabla 19): auxiliares MDO, 2001+, 185 g/kWh; caldera MDO 320 g/kWh.
+- Factor de CO₂ (tabla 21): MDO 3,206 t CO₂/t (HFO 3,114, por si hiciera falta).
+- Combustible supuesto: MDO. El Mediterráneo es zona SECA (0,10 % de azufre) desde el 1/5/2025 (OMI, MEPC.361(79); comprobado el 13/12/2026).
+- Cobertura: 1,0 si la escala anterior es del EEE; 0,5 si no (guía n.º 1 de la Comisión, apdo. 4.1.1). Puertos de transbordo vecinos (no cuentan como escala): Tánger Med y East Port Said (Reglamento de Ejecución (UE) 2023/2297) y, desde el 10/12/2026, también Abu Qir y Damietta (Reglamento de Ejecución (UE) 2026/2562, publicado el 20/11/2026, en vigor a los 20 días). Si el puerto anterior es uno de ellos (en la fecha de la escala), se mira el anterior a ese. Comprobado en EUR-Lex el 13/12/2026.
+- Porcentaje a entregar: 100 % para emisiones de 2026 en adelante (40 % en 2024, 70 % en 2025): art. 3 *ter quinquies* (3gb) de la Directiva 2003/87/CE, introducido por la Directiva (UE) 2023/959. Comprobado en EUR-Lex el 13/12/2026.
+- Precio EUA: media de las subastas primarias de EEX en el periodo de datos; sensibilidad con el mínimo y el máximo.
+
+### Decisiones de Marcos (13/12/2026)
+1. **Tamaño:** clase de TEU a partir de la eslora del AIS, con la tabla 3.2.1 de Iwasaki y Yamagata (2017), NILIM Technical Note n.º 991 (eslora con cobertura del 50 % y TEU del 25 al 75 % para cada clase de peso muerto; datos de Lloyd's 2017 y Clarkson 2017 de buques en servicio en 2016). Puntos (eslora m → TEU, punto medio del rango): 138 → 600 · 175 → 1.450 · 201 → 2.300 · 228 → 3.150 · 269 → 4.000 · 285 → 4.900 · 338 → 8.300 · 367 → 11.750 · 378 → 13.900 · 400 → 17.250. Interpolación lineal entre puntos; por debajo de 138 m, clase 0–999. Cortes resultantes para las clases de la OMI (cálculo propio, 13/12/2026): < 155 m → 0–999 · 155–192 → 1.000–1.999 · 192–223 → 2.000–2.999 · 223–287 → 3.000–4.999 · 287–333 → 5.000–7.999 · 333–368 → 8.000–11.999 · 368–382 → 12.000–14.499 · ≥ 382 → 14.500–19.999. Con la eslora no se distingue la clase ≥ 20.000 TEU (todos rondan los 400 m): se asigna 14.500–19.999 (auxiliares iguales, 1.950 kW; caldera 630 en vez de 700 kW). Sensibilidad: una clase arriba y una abajo.
+2. **Puerto de escala anterior:** horquilla 50–100 % para todas las escalas + muestra manual en VesselFinder para estimar la proporción EEE / no EEE y dar una cifra central. VesselFinder gratis solo muestra la situación actual (comprobado por Marcos el 13/12/2026), así que la muestra se recoge **a mano, de forma continua, hasta el corte del 15/02/2027**: en cada consulta (idealmente una al día) se anotan **todos** los portacontenedores atracados en MSC, CSP o APM o esperando en el área que aún no estén en la hoja, para no elegir a dedo. Objetivo: 80–100 escalas o más (margen de error de ±10–11 puntos en la proporción, 95 %). Hoja: `datos/muestra_puerto_anterior.csv` (columnas: fecha_consulta; hora_consulta_local; buque; MMSI; terminal; estado_en_visor; eslora_m; puerto_anterior; pais_puerto_anterior; tipo_origen = EEE / no EEE / transbordo vecino / desconocido; notas). Sesgo a declarar: si se consulta poco, las escalas largas tienen más probabilidad de salir. Si VesselFinder deja de ser viable, solo la horquilla (acordado con el tutor).
+3. **Merodeo lento:** fuera del cálculo principal (coherente con `escalas-v3`); se calcula aparte como sensibilidad, con la misma fórmula y avisando de que subestima (puede haber motor principal en marcha a más de 3 kn; tabla 16 del Fourth IMO GHG Study).
+
+### Salidas previstas
+Por escala: horas, clase de TEU, t de combustible, t de CO₂ y CO₂e, coste mínimo / central / máximo. Agregados por terminal y por tamaño. Sensibilidades: umbral de 1,0 / 3,9 kn y mínimo de 1 h / 3 h (de `escalas-v3`), merodeo lento, precio EUA mínimo / máximo.
+
+### Limitaciones
+Potencias medias de la flota mundial (los contenedores frigoríficos suben el consumo); año de construcción desconocido (se usa 2001+, el consumo más bajo); TEU estimados por eslora; puerto anterior solo en una muestra.
+
+---
+
+## Esperas sin terminar: análisis de supervivencia (`supervivencia-v1`, PROPUESTA del 16/12/2026)
+
+> **Propuesta, sin programar ni desplegar.** Reglas de Marcos (encargo del 16/12/2026); falta su
+> aprobación final y la del tutor. No cambia `escalas-v3`: solo usa sus resultados.
+
+### Qué problema resuelve
+Al cortar los datos (15/02/2027) habrá buques todavía esperando. Si se descartan, la media sale más
+baja de lo real, porque lo que falta son sobre todo esperas largas. El método de Kaplan-Meier usa
+esas esperas «censuradas» (sin final conocido) contando solo lo que se sabe: «ha esperado al menos
+X horas». Da, para cada hora, qué parte de los buques sigue esperando.
+
+### Reglas
+| Regla | Valor | Por qué |
+|---|---|---|
+| Escalas | Portacontenedores (atraque en MSC, CSP o APM) iniciadas desde el 08/11/2026 17:05 UTC | Igual que las esperas de `escalas-v3` |
+| Origen del tiempo | Inicio de la espera (espera total en el área) | Definición de `escalas-v3` |
+| Evento | Fin de la espera: el buque arranca hacia el atraque | Definición de `escalas-v3` |
+| Censurada | Sigue esperando en el corte, o se pierde su señal antes de terminar | Se sabe que esperó al menos hasta ahí |
+| Se van sin atracar | Principal: fuera. Sensibilidad: censuradas cuando se van. Se cuentan siempre | No terminan en un atraque; no se sabe cuánto habrían esperado |
+| Escalas sin espera (menos de 1 h) | (a) solo los que esperan; (b) todas, con 0 h | (a) «Si me toca esperar, ¿cuánto?»; (b) «Si voy a València, ¿cuánto espero?» |
+| Grupos | Total, terminal y tamaño (clases de eslora de `emisiones-v1`) | Comparar |
+| Prueba entre terminales | *Log-rank*: dice si la diferencia entre curvas podría ser casualidad | Prueba habitual con este método |
+
+**Para identificar un portacontenedor que aún espera** (todavía no se sabe su terminal), se acepta si
+el mismo buque ya ha atracado antes en una terminal de contenedores. Los demás entran solo en una
+sensibilidad. Es una regla añadida en el ensayo: **pendiente de que Marcos la apruebe.**
+
+### Resultados que dará
+Curva de supervivencia; mediana con intervalo de confianza del 95 %; probabilidad de esperar más de
+12, 24 y 48 h; comparación con la media «ingenua» (solo esperas terminadas) y con el índice de la
+Autoridad Portuaria (1.er semestre de 2026, ≈ 44,8 h de media). **Esta última no es una comparación
+directa:** la APV mide el fondeo en la Zona II y aquí se mide la espera total en el área, en otro
+periodo.
+
+### Ensayo de solo lectura (PROVISIONAL, no citable)
+Calculado el 16/12/2026 con datos del 08/11/2026 17:05 al 16/12/2026 20:10 UTC.
+
+| | Esperas (sin terminar) | Mediana (IC 95 %) | Más de 12 h | Más de 24 h | Más de 48 h |
+|---|---|---|---|---|---|
+| (a) Solo los que esperan | 191 (3) | 12,2 h (10,5–15,4) | 51 % | 32 % | 20 % |
+| (a) MSC | 77 (0) | 8,0 h (5,5–10,8) | 30 % | 16 % | 6 % |
+| (a) CSP | 76 (1) | 25,1 h (16,0–38,6) | 74 % | 51 % | 32 % |
+| (a) APM | 37 (1) | 10,6 h (7,2–16,3) | 46 % | 23 % | 20 % |
+| (b) Todas las escalas | 268 (3) | 6,7 h (4,5–9,7) | 36 % | 22 % | 14 % |
+
+- **Hoy el método cambia poco** (mediana de 12,0 a 12,2 h), porque solo hay 3 esperas sin terminar
+  seguras. Con todas las sensibilidades juntas, la mediana sube a 15,4 h.
+- **Las cifras por terminal están en duda** por el recinto de MSC (ver LIMITACIONES.md).
+- Curvas: `informes/2026-12-16_kaplan_meier_terminales.png`. Detalle:
+  `informes/2026-12-16_revision_fuentes_huecos.md`.
+
+### Programación (cuando se apruebe)
+El cálculo son unas pocas decenas de líneas de Python: no hace falta instalar nada en el servidor.
+El ensayo se hizo en el PC con la librería `lifelines`, que serviría para comprobarlo.
+
+### Limitaciones
+- De un buque que aún espera no se conoce la terminal: las curvas por terminal casi no tienen
+  esperas censuradas.
+- El método supone que la censura no depende de la espera. En el corte de datos se cumple; en los
+  buques que se van cansados de esperar, seguramente no (por eso van aparte).
+- `escalas-v3` excluye las esperas de más de 10 días, lo que baja algo el resultado (2 casos en el
+  ensayo).
+
+### Referencias
+- Kaplan, E. L., & Meier, P. (1958). Nonparametric estimation from incomplete observations. *Journal
+  of the American Statistical Association, 53*(282), 457–481.
+  https://doi.org/10.1080/01621459.1958.10501452 (DOI comprobado el 16/12/2026).
+- Enerstvedt, V. (2025). *The cost of weather: Modeling weather delay in bulk shipping* (NHH
+  Discussion Paper 2025/4). https://doi.org/10.2139/ssrn.5123997 (documento de trabajo, leído solo el
+  resumen: duración de los retrasos por mal tiempo en puerto, con un modelo de supervivencia de Cox).
+- No se ha encontrado ningún artículo revisado que aplique Kaplan-Meier a la espera en fondeo de
+  portacontenedores.

@@ -47,6 +47,12 @@ tribunal. Cada una indica cómo se mide o se mitiga.
   111 s en la prueba). Con el muestreo (1 posición/min en marcha, 1 cada 10 min parado) y la
   tolerancia de 15 min no cambia el cálculo de escalas, pero las horas pueden ir hasta ≈ 2 min
   por detrás.
+- **Open Waters trae menos ETA que aisstream (16/12/2026).** Las escalas y las esperas salen
+  iguales solo con Open Waters (37 de 37 en el solape del 13 al 16/12), pero la ETA depende de pocas
+  antenas de voluntarios: AISHub casi no envía datos del viaje y la red «udp» los envía **sin ETA**.
+  Ese vacío se guarda como si el buque hubiera borrado la ETA, y crea casos `SIN_ETA` falsos (más a
+  6 y 12 h). Corrección propuesta, sin aplicar: D-25. *Medida:*
+  `informes/2026-12-16_revision_fuentes_huecos.md`.
 - **Licencias de Open Waters.** Datos de voluntarios: ODbL 1.0 («Contains information from the
   Open Waters AIS volunteer database»); AISHub: «Data: AISHub contributors», que no permite
   redistribuir las posiciones en bruto. El nivel gratuito es para uso no comercial (un TFG lo es).
@@ -160,9 +166,19 @@ tribunal. Cada una indica cómo se mide o se mitiga.
   llegada de referencia de la ETA se llama `ZONA_ESPERA` y no «aguas del puerto».
 - **Periodo corto para las esperas.** Al contar solo desde el 08/11, las primeras
   semanas hay pocas escalas, y las que ya han terminado son las de espera corta.
+- **El recinto de MSC incluye un muelle de CSP (detectado el 16/12/2026, sin corregir).** El Muelle de
+  Costa es oficialmente de CSP, y muchos buques de MSC atracan en él. De 129 escalas asignadas a MSC,
+  ValenciaportPCS sitúa 78 en CSP. **Las cifras por terminal no se deben usar hasta corregirlo**; las
+  esperas totales no cambian. Ver D-25.
+- **Vueltas al fondeo.** Si un buque atraca, sale a esperar y vuelve a atracar, aquí son dos escalas y
+  en ValenciaportPCS, una (19 casos entre el 08/11 y el 16/12/2026). La segunda espera cuenta hoy como
+  una espera más.
+- **Solo buques de 100 m o más con la eslora declarada.** Frente a ValenciaportPCS faltan 11 de 362
+  escalas (3 %): dos buques miden menos de 100 m y otros dos no emiten su eslora.
+- **Cambio de muelle dentro de una escala.** La posición de atraque guardada puede mezclar los dos
+  muelles (un caso de 484: ECO ZEPHYR, 05/11/2026).
 - **Recintos de las terminales dibujados con los datos** de los primeros 3 días
-  y con los rótulos de OpenStreetMap. MSC y CSP son claros (cada una solo recibe
-  a sus navieras). **APM se redibujó el 06/11/2026** sobre imagen de satélite
+  y con los rótulos de OpenStreetMap. **APM se redibujó el 06/11/2026** sobre imagen de satélite
   (D-17): cubre todo el espigón de contenedores. Queda por confirmar con el plano
   oficial si la cara oeste de la punta es de APM [VERIFICAR]. Además, ahí atracan
   también buques pequeños (ELBIA, 134 m; MSM DON, 105 m) y de carga rodada (ECO
