@@ -21,6 +21,20 @@ en la que haya cambiado algo:
      una línea con la fecha y el periodo de datos que cubren.
 5. Haz commit de los cambios de documentación junto con el código.
 
+## Todo dato encontrado se cita y se guarda (regla de Marcos, 16/12/2026)
+Cualquier dato, cifra, norma, licencia o afirmación que salga de una fuente externa se guarda
+**en la misma sesión**, sin esperar a que Marcos lo pida:
+
+1. **Referencia APA 7** en `../02_bibliografia/bibliografia_APA.md` (la lista central), con enlace,
+   fecha de consulta y estado de comprobación. Lo no confirmado lleva `[VERIFICAR]`; nunca se inventa.
+2. **Una fila en «Índice de datos encontrados»** de ese archivo: dato, fuente, página o apartado
+   exacto, fecha y capítulo de la memoria.
+3. **Copia del documento**: PDF en `../02_bibliografia/pdf/`; páginas web que puedan cambiar o
+   desaparecer, en PDF en `../02_bibliografia/web/` con la fecha en el nombre.
+4. **El enlace junto al dato** en el informe o documento donde se use.
+5. Los resultados propios llevan periodo de datos, fecha de cálculo, informe del que salen y la
+   frase de fuentes AIS de `LIMITACIONES.md`. Se distingue siempre lo que dice la fuente de lo deducido.
+
 ## Nunca
 - Escribas en estos archivos claves, tokens ni contenido de `.env` o `clave_api.txt`
   (el repositorio es público).

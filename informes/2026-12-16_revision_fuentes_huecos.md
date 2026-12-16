@@ -218,8 +218,11 @@ del portal coincide con la nuestra.
 | CSP | 85 escalas, 36,1 h | 138 escalas, 25,2 h |
 | APM | 62 escalas, 11,1 h | 64 escalas, 14,1 h |
 
-**Qué falta:** las fuentes oficiales dicen de quién es cada muelle, pero no dan coordenadas. Que la parte
-oeste de nuestro recinto sea el Muelle de Costa se deduce de las posiciones y del portal.
+**Confirmado con los planos oficiales** de 2018 y 2020
+(https://www.valenciaport.com/wp-content/uploads/plano-puerto-Valencia-2018.pdf y
+https://www.valenciaport.com/wp-content/uploads/Plano-puerto-Valencia-2020-web.pdf): el Muelle de Costa es el del fondo
+de la dársena sur, en el oeste, con la terminal pública (hoy CSP) detrás; el Transversal de Costa es el de la
+terminal MSC. No llevan coordenadas: el límite se puede trazar ajustando el plano al mapa.
 
 **Corrección propuesta:** dividir el recinto por la línea del Muelle de Costa, con el plano oficial
 delante, y recalcular. Afecta a todo lo que se dé por terminal, no a las esperas totales.
@@ -284,7 +287,8 @@ Atraques a menos de 50 m del borde del recinto de APM (484 atraques desde el 29/
 
 - En los vecinos: MSC NIOVI VIII (05/12 16:38), asignado a MSC, a 48 m del recinto de CSP.
 - **Plano oficial posterior a junio de 2025: no encontrado.** Los últimos planos localizados en la web de la
-  Autoridad Portuaria son de 2018 y 2020. Su ficha de APM (08/05/2024) indica los muelles de Levante
+  Autoridad Portuaria son de 2018 y 2020. Su ficha de APM
+  (https://www.valenciaport.com/en/servicio/apm-terminals-valencia-tcv/, 08/05/2024) indica los muelles de Levante
   (1.230 m) y Llovera (430 m). La noticia de APM de junio de 2025 habla de grúas y de un segundo atraque
   para megabuques en el muelle de Levante, no de terreno nuevo.
 - El recinto de APM no se ha tocado, y no hay motivo para hacerlo.

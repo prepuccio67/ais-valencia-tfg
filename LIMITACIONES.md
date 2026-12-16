@@ -61,6 +61,11 @@ tribunal. Cada una indica cómo se mide o se mitiga.
   «Datos AIS: aisstream.io; Open Waters AIS (contiene información de la base de datos de voluntarios
   de Open Waters AIS, disponible bajo licencia ODbL 1.0); AISHub contributors (www.aishub.net);
   OpenSeaFeed (CC BY 4.0).»
+- **Por resolver: ¿obliga la ODbL a ofrecer la base derivada?** La página de licencias de Open Waters
+  (https://openwaters.io/ais/faq/license/, consultada el 16/12/2026) dice que, si se publica un informe
+  hecho con una base de datos derivada de la suya, hay que ofrecer esa base con licencia ODbL o compatible.
+  Publicar solo cifras agregadas puede no bastar. AISHub, en cambio, prohíbe ceder posiciones en bruto.
+  [VERIFICAR con Open Waters antes de entregar la memoria].
 - **Las dos fuentes no ven lo mismo.** En la prueba de 30 min del 28/10/2026:
   - aisstream: 1.093 mensajes con hora válida, unos 31 buques por minuto y un
     retraso medio de unos 6,5 s;
