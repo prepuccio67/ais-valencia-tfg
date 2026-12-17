@@ -60,24 +60,24 @@ La base de datos solo guarda la primera fuente que trae cada dato, así que no s
 tipos de mensaje. Para eso se escucharon las dos fuentes a la vez desde el PC, sin tocar el servidor.
 
 <!--ESCUCHA-->
-Escucha del 16/12/2026, 20:11–21:49 UTC (98 minutos; **parcial**: se actualizará cuando acabe, a las 22:11).
+Escucha del 16/12/2026, 20:11–22:04 UTC (113 minutos).
 
 | Por hora | VALENCIA · aisstream | VALENCIA · Open Waters | APROX. · aisstream | APROX. · Open Waters |
 |---|---|---|---|---|
-| Posiciones (tipos 1, 2, 3, 18, 19) | 783 | 2.439 | 4.067 | 24.654 |
-| Datos del viaje (tipo 5: destino, ETA, calado) | 309 | 69 | 1.817 | 1.046 |
-| Datos fijos (tipo 24, buques pequeños, sin ETA) | 509 | 0 | 2.000 | 2.563 |
-| Mensajes de tipo 5 sin ETA | 82 de 505 | 16 de 113 | 219 de 2972 | 461 de 1710 |
+| Posiciones (tipos 1, 2, 3, 18, 19) | 784 | 2.461 | 4.059 | 25.113 |
+| Datos del viaje (tipo 5: destino, ETA, calado) | 310 | 67 | 1.807 | 1.034 |
+| Datos fijos (tipo 24, buques pequeños, sin ETA) | 509 | 0 | 1.984 | 2.544 |
+| Mensajes de tipo 5 sin ETA | 100 de 584 | 18 de 127 | 260 de 3405 | 535 de 1949 |
 | Portacontenedores con ETA recibida | 12 de 12 (100 %) | 9 de 12 (75 %) | 18 de 21 (86 %) | 17 de 21 (81 %) |
-| Carga de 100 m o más con ETA recibida | 17 de 18 (94 %) | 14 de 18 (78 %) | 50 de 69 (72 %) | 47 de 69 (68 %) |
+| Carga de 100 m o más con ETA recibida | 18 de 18 (100 %) | 14 de 18 (78 %) | 51 de 70 (73 %) | 48 de 70 (69 %) |
 
 **De dónde salen los datos del viaje de Open Waters** (mensajes de tipo 5; entre paréntesis, los que llegan sin ETA):
 
 | Red de origen | VALENCIA | APROXIMACION |
 |---|---|---|
-| Antenas de voluntarios («station») | 98 (7) | 1312 (123) |
-| AISHub | 15 (9) | 137 (77) |
-| Voluntarios por «udp» | 0 (0) | 261 (261) |
+| Antenas de voluntarios («station») | 110 (7) | 1487 (136) |
+| AISHub | 17 (11) | 153 (90) |
+| Voluntarios por «udp» | 0 (0) | 309 (309) |
 
 - *Portacontenedores*: buques que ya han atracado en una terminal de contenedores de València.
 - El porcentaje es de los vistos **durante la escucha**, no de un día entero.
